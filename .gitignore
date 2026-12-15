@@ -16,3 +16,9 @@ node_exporter-*.tar.gz
 # Sesion 6: datos de prosody (usuarios y claves) y claves privadas
 Sesion 6/prosody/data/
 Sesion 6/prosody/etc/prosody/certs/*.key
+
+# Sesion 5: videos (ocupan mucho, se pueden volver a bajar)
+Sesion 5/html/video5/*.mp4
+Sesion 5/html/video5/*.ogv
+Sesion 5/html/video5/*.webm
+Sesion 5/html/video5/*.png
