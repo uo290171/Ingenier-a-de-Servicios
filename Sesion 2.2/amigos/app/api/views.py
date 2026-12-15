@@ -6,7 +6,7 @@ from .. import db
 @api.route("/amigo/<int:id>")
 def get_amigo(id):
     amigo = Amigo.query.get_or_404(id)
-    amigodict = {'id': amigo.id, 'name': amigo.name, 'lati': amigo.lati, 'longi': amigo.longi}
+    amigodict = {'id': amigo.id, 'name': amigo.name, 'lati': amigo.lati, 'longi': amigo.longi, 'device': amigo.device}
     return jsonify(amigodict)
 
 @api.route("/amigo/byName/<name>")
@@ -14,13 +14,13 @@ def get_amigo_by_name(name):
     amigo = Amigo.query.filter_by(name=name).first()
     if not amigo:
         abort(404, "No se encuentra ningún amigo con ese nombre")
-    amigodict = {'id': amigo.id, 'name': amigo.name, 'lati': amigo.lati, 'longi': amigo.longi}
+    amigodict = {'id': amigo.id, 'name': amigo.name, 'lati': amigo.lati, 'longi': amigo.longi, 'device': amigo.device}
     return jsonify(amigodict)
 
 @api.route("/amigos")
 def list_amigos():
     amigos = Amigo.query.all()
-    return jsonify([{'id': a.id, 'name': a.name, 'lati': a.lati, 'longi': a.longi} for a in amigos])
+    return jsonify([{'id': a.id, 'name': a.name, 'lati': a.lati, 'longi': a.longi, 'device': a.device} for a in amigos])
 
 @api.route("/amigo/<int:id>", methods=["PUT"])
 def edit_amigo(id):
@@ -30,15 +30,19 @@ def edit_amigo(id):
     name = request.json.get("name")
     lati = request.json.get("lati")
     longi = request.json.get("longi")
+    device = request.json.get("device")
     if name:
         amigo.name = name
     if lati:
         amigo.lati = lati
     if longi:
         amigo.longi = longi
-    if name or lati or longi:
+    # device puede venir vacio, por eso se compara con None
+    if device is not None:
+        amigo.device = device
+    if name or lati or longi or device is not None:
         db.session.commit()
-    amigodict = {"id": amigo.id, "name": amigo.name, "longi": amigo.longi, "lati": amigo.lati}
+    amigodict = {"id": amigo.id, "name": amigo.name, "longi": amigo.longi, "lati": amigo.lati, "device": amigo.device}
     return jsonify(amigodict)
 
 @api.route("/amigo/<int:id>", methods=["DELETE"])
@@ -63,5 +67,10 @@ def new_amigo():
     amigo = Amigo(name=name, lati=lati, longi=longi)
     db.session.add(amigo)
     db.session.commit()
-    amigodict = {"id": amigo.id, "name": amigo.name, "longi": amigo.longi, "lati": amigo.lati}
+    amigodict = {"id": amigo.id, "name": amigo.name, "longi": amigo.longi, "lati": amigo.lati, "device": amigo.device}
     return jsonify(amigodict)
+
+@api.route("/devices")
+def list_devices():
+    amigos = Amigo.query.filter(Amigo.device != None, Amigo.device != "").all()
+    return jsonify([a.device for a in amigos])

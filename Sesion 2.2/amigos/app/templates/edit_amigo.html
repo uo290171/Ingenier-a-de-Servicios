@@ -15,6 +15,9 @@
         
         <label for="lati">Latitud</label><br>
         <input type="text" name="lati" value="{{amigo.lati if amigo else ''}}"><br><br>
+
+        <label for="device">Device</label><br>
+        <input type="text" name="device" value="{{(amigo.device or '') if amigo else ''}}"><br><br>
         
         <input type="submit" value="Enviar">
     </form>

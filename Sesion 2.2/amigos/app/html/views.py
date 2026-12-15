@@ -33,7 +33,8 @@ def save_amigo():
             abort(422)
         lati = request.form.get("lati", "0")
         longi = request.form.get("longi", "0")
-        amigo = Amigo(name=name, lati=lati, longi=longi)
+        device = request.form.get("device", "")
+        amigo = Amigo(name=name, lati=lati, longi=longi, device=device)
         db.session.add(amigo)
         db.session.commit()
     else:
@@ -47,5 +48,8 @@ def save_amigo():
         longi = request.form.get("longi", "0")
         if longi:
             amigo.longi = longi
+        device = request.form.get("device")
+        if device is not None:
+            amigo.device = device
         db.session.commit()
     return redirect(url_for("html.tabla_amigos"))
