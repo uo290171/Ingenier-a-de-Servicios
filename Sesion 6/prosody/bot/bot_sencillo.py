@@ -30,6 +30,10 @@ class MyBot(slixmpp.ClientXMPP):
 
         if event["type"] == "chat":
             msg = self.Message()
+            msg["to"] = event["from"]
+            msg["type"] = "chat"
+            msg["body"] = "¿%s?" % recibido
+            msg.send()
 
 # Programa principal
 if __name__ == "__main__":
