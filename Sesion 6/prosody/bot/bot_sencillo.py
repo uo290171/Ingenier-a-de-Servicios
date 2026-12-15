@@ -38,7 +38,14 @@ class MyBot(slixmpp.ClientXMPP):
             msg = self.Message()
             msg["to"] = event["from"]
             msg["type"] = "chat"
-            msg["body"] = "¿%s?" % recibido
+            if recibido.startswith("="):
+                # eval es peligroso, solo vale como experimento de practicas
+                try:
+                    msg["body"] = str(eval(recibido[1:]))
+                except Exception as e:
+                    msg["body"] = f"error: {e}"
+            else:
+                msg["body"] = "¿%s?" % recibido
             msg["chat_state"] = "active"
             msg.send()
 
