@@ -14,6 +14,12 @@ class MyBot(slixmpp.ClientXMPP):
         self.add_event_handler("session_start", self.callback_para_session_start)
         self.add_event_handler("message", self.callback_para_message)
 
+        # eventos de la extension chatstates (xep_0085)
+        self.add_event_handler("chatstate_active", self.callback_para_active)
+        self.add_event_handler("chatstate_composing", self.callback_para_composing)
+        self.add_event_handler("chatstate_paused", self.callback_para_paused)
+        self.add_event_handler("chatstate_inactive", self.callback_para_inactive)
+
     # Implementación de los callbacks (todos son tipo async)
     async def callback_para_session_start(self, event):
         print("Sesión iniciada!")
@@ -33,7 +39,20 @@ class MyBot(slixmpp.ClientXMPP):
             msg["to"] = event["from"]
             msg["type"] = "chat"
             msg["body"] = "¿%s?" % recibido
+            msg["chat_state"] = "active"
             msg.send()
+
+    async def callback_para_active(self, event):
+        print(f"{event['from'].bare} está activo")
+
+    async def callback_para_composing(self, event):
+        print(f"{event['from'].bare} está escribiendo...")
+
+    async def callback_para_paused(self, event):
+        print(f"{event['from'].bare} ha parado de escribir")
+
+    async def callback_para_inactive(self, event):
+        print(f"{event['from'].bare} está inactivo")
 
 # Programa principal
 if __name__ == "__main__":
@@ -74,6 +93,7 @@ if __name__ == "__main__":
     # Asignar el contexto SSL a la instancia del cliente
     client.ssl_context = ssl_context
     # Completar con registro del plugin
+    client.register_plugin("xep_0085")  # chatstates
     
     # Conectar el bot al servidor
     client.connect((ip, port))
