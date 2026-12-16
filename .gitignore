@@ -24,3 +24,6 @@ Sesion 5/html/video5/*.webm
 Sesion 5/html/video5/*.png
 Sesion 5/wowza/content/*.mp4
 Sesion 5/wowza/content/*.zip
+
+# credenciales de firebase (sesion 7.2 ej.20)
+Sesion 2.2/amigos/app/serviceAccount.json
